@@ -132,6 +132,10 @@ def main() -> int:
         print("changed=false")
         return 0
 
+    # Hand-maintained (see php_versions.json): kept as they are for versions that stay.
+    missing = {v["version"]: v["missingExtensions"] for v in current["versions"] if v.get("missingExtensions")}
+    # A version still missing extensions (Xdebug above all) is no default for new projects.
+    stable = [v for v in stable if v["version"] not in missing] or stable
     default = stable[0]
     if PRODUCT.get("settle_days"):
         # A cycle without a release date is the probed next one, which is brand new.
@@ -139,8 +143,6 @@ def main() -> int:
         default = next((v for v in stable if v.get("released") and v["released"] <= settled_by), default)
 
     out = {"image": current["image"], "default": default["version"], "versions": []}
-    # Hand-maintained (see php_versions.json): kept as they are for versions that stay.
-    missing = {v["version"]: v["missingExtensions"] for v in current["versions"] if v.get("missingExtensions")}
     for v in versions:
         entry = {"version": v["version"], "base": v["base"]}
         if PRODUCT["label"] == "node":
