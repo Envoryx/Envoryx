@@ -139,6 +139,7 @@ func TestPlanLeavesOutEOLAndPreviewVersions(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	markPreview(t, e, "php", "8.6")
 	e.m.SetPlan(plan.Static(&plan.Plan{Disabled: []plan.Feature{plan.FeatureEOLVersions, plan.FeaturePreviewVersions}}))
 
 	again := phpRequest("Again", false)
@@ -185,6 +186,7 @@ func TestPlanLeavesOutEOLAndPreviewVersions(t *testing.T) {
 func TestPlanPreviewWarning(t *testing.T) {
 	e := newEnv(t)
 	ctx := context.Background()
+	markPreview(t, e, "php", "8.6")
 	req := phpRequest("Preview", false)
 	req.PHP = &PHPRequest{Version: "8.6", Config: runtime.DefaultPHPConfig()}
 	v, err := e.m.Create(ctx, req)
@@ -199,4 +201,18 @@ func TestPlanPreviewWarning(t *testing.T) {
 	if !hasWarning(got.Status.Warnings, "PHP 8.6 is a preview version, which this instance's plan doesn't include") {
 		t.Fatalf("the project must say so: %v", got.Status.Warnings)
 	}
+}
+
+// markPreview turns a version into a preview in this env's own catalogue, so the tests
+// don't depend on a preview being out right now.
+func markPreview(t *testing.T, e *env, key, version string) {
+	t.Helper()
+	r, _ := e.m.catalog.Get(key)
+	for i := range r.Versions { // shares the catalogue's slice
+		if r.Versions[i].Version == version {
+			r.Versions[i].Preview = true
+			return
+		}
+	}
+	t.Fatalf("%s %s not in the catalogue", key, version)
 }
