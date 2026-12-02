@@ -10,6 +10,17 @@ release). `:main` follows the development branch.
 
 ## [Unreleased]
 
+## [0.46.9] - 2026-12-02
+
+### Changed
+- PHP 8.6 is out of preview and can be chosen like any other version. It still lacks
+  the `mongodb`, `imagick`, `redis`, `memcached`, `amqp` and `xdebug` extensions, so new
+  PHP projects keep PHP 8.5 by default until they are available.
+- .NET 8 reached its end of life and is marked as such in the version choice; projects
+  on it keep running.
+- Updated Go dependencies (Docker client, SQLite, x/crypto) and web dependencies
+  (i18next 27, react-i18next 18, React Query, Vite, Tailwind CSS, lucide).
+
 ## [0.46.8] - 2026-11-13
 
 ### Security
@@ -3000,7 +3011,8 @@ First tagged release. Everything below is new.
 - Daily update check against GitHub releases (`ENVORYX_UPDATE_CHECK=false`
   disables it); the dashboard and Settings show when a newer release exists.
 
-[Unreleased]: https://github.com/envoryx/envoryx/compare/v0.46.8...HEAD
+[Unreleased]: https://github.com/envoryx/envoryx/compare/v0.46.9...HEAD
+[0.46.9]: https://github.com/envoryx/envoryx/compare/v0.46.8...v0.46.9
 [0.46.8]: https://github.com/envoryx/envoryx/compare/v0.46.7...v0.46.8
 [0.46.7]: https://github.com/envoryx/envoryx/compare/v0.46.6...v0.46.7
 [0.46.6]: https://github.com/envoryx/envoryx/compare/v0.46.5...v0.46.6
