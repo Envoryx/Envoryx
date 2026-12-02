@@ -28,11 +28,11 @@ RUN set -eux; \
         git openssh-client rsync ca-certificates curl unzip socat procps tini \
         libfreetype6 fontconfig libxi6 libxrender1 libxtst6 libxext6; \
     rm -rf /var/lib/apt/lists/*; \
-    curl -fsSL -o /tmp/maven.tar.gz "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz"; \
+    curl -fsSL --retry 5 --retry-all-errors -o /tmp/maven.tar.gz "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz"; \
     echo "${MAVEN_SHA512}  /tmp/maven.tar.gz" | sha512sum -c -; \
     mkdir -p /opt/maven; \
     tar -xzf /tmp/maven.tar.gz -C /opt/maven --strip-components=1; \
-    curl -fsSL -o /tmp/gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"; \
+    curl -fsSL --retry 5 --retry-all-errors -o /tmp/gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"; \
     echo "${GRADLE_SHA256}  /tmp/gradle.zip" | sha256sum -c -; \
     unzip -q /tmp/gradle.zip -d /opt; \
     mv "/opt/gradle-${GRADLE_VERSION}" /opt/gradle; \
