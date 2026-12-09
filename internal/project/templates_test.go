@@ -206,7 +206,7 @@ func TestNodeTemplatesScaffoldFromTheNodeImage(t *testing.T) {
 		t.Fatalf("next without Node: %v", err)
 	}
 	// A Node version the template can't run on is refused up front, not by the scaffold.
-	for tpl, old := range map[string]string{"vite": "20", "nuxt": "20", "next": "18"} {
+	for tpl, old := range map[string]string{"vite": "20", "nuxt": "20"} {
 		_, err := e.m.Create(ctx, CreateRequest{Name: "Old " + tpl, Template: tpl, Node: &NodeRequest{Version: old}})
 		if !errors.Is(err, validate.ErrInvalid) || !strings.Contains(err.Error(), "template "+tpl+" needs Node.js") || !strings.Contains(err.Error(), "not "+old) {
 			t.Errorf("%s on Node %s: %v", tpl, old, err)

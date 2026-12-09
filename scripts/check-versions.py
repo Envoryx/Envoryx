@@ -25,7 +25,7 @@ from pathlib import Path
 PRODUCTS = {
     "php": {"file": "php_versions.json", "eol_api": "https://endoflife.date/api/php.json", "hub": "php", "min": (7, 4),
             "stable": "{c}-fpm", "preview": "{c}-rc-fpm", "base_stable": "{c}", "base_preview": "{c}-rc", "label": None},
-    "node": {"file": "node_versions.json", "eol_api": "https://endoflife.date/api/nodejs.json", "hub": "node", "min": (18,),
+    "node": {"file": "node_versions.json", "eol_api": "https://endoflife.date/api/nodejs.json", "hub": "node", "min": (20,),
              "stable": "{c}-bookworm-slim", "preview": None, "base_stable": "{c}-bookworm-slim", "base_preview": None, "label": "node"},
     "python": {"file": "python_versions.json", "eol_api": "https://endoflife.date/api/python.json", "hub": "python", "min": (3, 10),
                "stable": "{c}-slim-bookworm", "preview": "{c}-rc-slim-bookworm", "base_stable": "{c}-slim-bookworm", "base_preview": "{c}-rc-slim-bookworm", "label": None,

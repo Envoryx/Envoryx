@@ -10,6 +10,12 @@ release). `:main` follows the development branch.
 
 ## [Unreleased]
 
+### Removed
+- Node 18 is no longer offered or built. It reached its end of life in April 2025, and
+  its image stopped building because current corepack needs a newer Node. Projects on
+  Node 18 keep running on the last image; to change their Node settings, pick a newer
+  version.
+
 ## [0.46.9] - 2026-12-02
 
 ### Changed
