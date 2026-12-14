@@ -10,6 +10,16 @@ release). `:main` follows the development branch.
 
 ## [Unreleased]
 
+### Security
+- Envoryx is built with Go 1.27.5 and golang.org/x/net 0.64.0, which fix six
+  vulnerabilities in HTTP, multipart and JSON handling
+  ([GO-2026-7037](https://pkg.go.dev/vuln/GO-2026-7037),
+  [GO-2026-7038](https://pkg.go.dev/vuln/GO-2026-7038),
+  [GO-2026-7039](https://pkg.go.dev/vuln/GO-2026-7039),
+  [GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049),
+  [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051),
+  [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052)).
+
 ### Removed
 - Node 18 is no longer offered or built. It reached its end of life in April 2025, and
   its image stopped building because current corepack needs a newer Node. Projects on
