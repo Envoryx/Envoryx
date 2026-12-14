@@ -10,6 +10,8 @@ release). `:main` follows the development branch.
 
 ## [Unreleased]
 
+## [0.46.10] - 2026-12-14
+
 ### Security
 - Envoryx is built with Go 1.27.5 and golang.org/x/net 0.64.0, which fix six
   vulnerabilities in HTTP, multipart and JSON handling
@@ -3027,7 +3029,8 @@ First tagged release. Everything below is new.
 - Daily update check against GitHub releases (`ENVORYX_UPDATE_CHECK=false`
   disables it); the dashboard and Settings show when a newer release exists.
 
-[Unreleased]: https://github.com/envoryx/envoryx/compare/v0.46.9...HEAD
+[Unreleased]: https://github.com/envoryx/envoryx/compare/v0.46.10...HEAD
+[0.46.10]: https://github.com/envoryx/envoryx/compare/v0.46.9...v0.46.10
 [0.46.9]: https://github.com/envoryx/envoryx/compare/v0.46.8...v0.46.9
 [0.46.8]: https://github.com/envoryx/envoryx/compare/v0.46.7...v0.46.8
 [0.46.7]: https://github.com/envoryx/envoryx/compare/v0.46.6...v0.46.7
