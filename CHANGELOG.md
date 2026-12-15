@@ -10,6 +10,13 @@ release). `:main` follows the development branch.
 
 ## [Unreleased]
 
+## [0.46.11] - 2026-12-15
+
+### Changed
+- The Envoryx image is based on Alpine 3.25.
+- Updated Go dependencies (Docker client, websocket, MCP SDK, x/crypto) and web
+  dependencies (React Query, i18next, lucide, Vite).
+
 ## [0.46.10] - 2026-12-14
 
 ### Security
@@ -3029,7 +3036,8 @@ First tagged release. Everything below is new.
 - Daily update check against GitHub releases (`ENVORYX_UPDATE_CHECK=false`
   disables it); the dashboard and Settings show when a newer release exists.
 
-[Unreleased]: https://github.com/envoryx/envoryx/compare/v0.46.10...HEAD
+[Unreleased]: https://github.com/envoryx/envoryx/compare/v0.46.11...HEAD
+[0.46.11]: https://github.com/envoryx/envoryx/compare/v0.46.10...v0.46.11
 [0.46.10]: https://github.com/envoryx/envoryx/compare/v0.46.9...v0.46.10
 [0.46.9]: https://github.com/envoryx/envoryx/compare/v0.46.8...v0.46.9
 [0.46.8]: https://github.com/envoryx/envoryx/compare/v0.46.7...v0.46.8
