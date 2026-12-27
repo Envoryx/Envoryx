@@ -101,6 +101,8 @@ jobs:
           context: images/${{ inputs.runtime }}
           platforms: linux/${{ matrix.arch }}
           build-contexts: ${{ steps.pin.outputs.contexts }}
+          # The PHP image's stage that fetches the newest installer and WP-CLI.
+          no-cache-filters: downloads
           build-args: |
             ${{ inputs.version-arg }}=${{ matrix.version.version }}
             BASE_TAG=${{ matrix.version.base }}
