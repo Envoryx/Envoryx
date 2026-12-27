@@ -14,6 +14,15 @@ ARG BASE_TAG=${PHP_VERSION}
 ARG NODE_VERSION=24
 FROM node:${NODE_VERSION}-bookworm-slim AS node
 
+# Not ADD, which has no retry: one 503 from GitHub failed the build (2026-12-27). A stage of its
+# own, as runtime-images.yml runs it without the cache to get the current releases; COPY goes
+# by content, so the extensions are only recompiled when the installer changed.
+FROM composer:2 AS downloads
+RUN set -eux; \
+    curl -fsSL --retry 5 --retry-all-errors -o /install-php-extensions https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions; \
+    curl -fsSL --retry 5 --retry-all-errors -o /wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar; \
+    chmod 0755 /install-php-extensions /wp
+
 FROM php:${BASE_TAG}-fpm
 
 ARG PHP_VERSION
@@ -33,7 +42,7 @@ ENV ENVORYX_PHP_EXTENSIONS="mysqli pdo_mysql pdo_pgsql mongodb gd intl zip bcmat
 RUN . /etc/os-release; \
     if [ "${VERSION_CODENAME}" = bullseye ]; then sed -i 's#http://deb.debian.org#http://archive.debian.org#' /etc/apt/sources.list; fi
 
-ADD --chmod=0755 https://github.com/mlocati/docker-php-extension-installer/releases/latest/download/install-php-extensions /usr/local/bin/
+COPY --from=downloads /install-php-extensions /usr/local/bin/
 
 # The extensions this version's image may lack, from "missingExtensions" in
 # internal/runtime/php_versions.json (php-images.yml passes them). Envoryx refuses to switch
@@ -144,6 +153,6 @@ RUN set -eux; \
     chmod -R a+rwX "$COREPACK_HOME"; \
     rm -rf /root/.npm
 # WP-CLI as wp; the weekly image build picks up new releases.
-ADD --chmod=0755 https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar /usr/local/bin/wp
+COPY --from=downloads /wp /usr/local/bin/wp
 
 WORKDIR /var/www/html
