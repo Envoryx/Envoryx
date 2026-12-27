@@ -65,7 +65,9 @@ RUN set -eux; \
     if ! php -m | grep -qix mbstring; then apt-get update; apt-get install -y --no-install-recommends libonig-dev; fi; \
     for ext in mbstring curl pdo_sqlite exif pcntl; do php -m | grep -qix "${ext}" || ipe "${ext}"; done; \
     for ext in ${ENVORYX_PHP_EXTENSIONS}; do \
-        if ! ipe "${ext}"; then \
+        # mongodb 2.6 needs PHP 8.2; the installer picks the last fitting release only up to 8.0.
+        case "${PHP_VERSION}:${ext}" in 8.1:mongodb) release=mongodb-2.5.11;; *) release="${ext}";; esac; \
+        if ! ipe "${release}"; then \
             echo "${ext}" >> /etc/envoryx/missing-extensions; \
             case " ${MISSING_EXTENSIONS} " in \
                 *" ${ext} "*) echo "WARNING: ${ext} not available for PHP ${PHP_VERSION}, skipping (listed in php_versions.json)";; \

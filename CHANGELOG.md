@@ -10,6 +10,10 @@ release). `:main` follows the development branch.
 
 ## [Unreleased]
 
+### Fixed
+- The PHP 8.1 image builds again. The MongoDB extension 2.6 needs PHP 8.2, so 8.1 stays on
+  mongodb 2.5.11, the last release that supports it.
+
 ## [0.46.11] - 2026-12-15
 
 ### Changed
